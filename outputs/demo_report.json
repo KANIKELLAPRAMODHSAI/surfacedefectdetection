@@ -1,0 +1,89 @@
+{
+  "project": "surface-defect-detection",
+  "timestamp_utc": "2026-05-20T14:14:07.641990+00:00",
+  "summary": {
+    "correct": 6,
+    "total": 6,
+    "accuracy": 1.0
+  },
+  "predictions": [
+    {
+      "input_image": "data/raw/good/sample_000.png",
+      "expected": "good",
+      "defect_detected": false,
+      "predicted_class": "good",
+      "confidence": 0.9316,
+      "probabilities": {
+        "good": 0.9316,
+        "defective": 0.0684
+      },
+      "inference_ms": null,
+      "correct": true
+    },
+    {
+      "input_image": "data/raw/good/sample_005.png",
+      "expected": "good",
+      "defect_detected": false,
+      "predicted_class": "good",
+      "confidence": 0.9283,
+      "probabilities": {
+        "good": 0.9283,
+        "defective": 0.0717
+      },
+      "inference_ms": null,
+      "correct": true
+    },
+    {
+      "input_image": "data/raw/good/sample_010.png",
+      "expected": "good",
+      "defect_detected": false,
+      "predicted_class": "good",
+      "confidence": 0.9284,
+      "probabilities": {
+        "good": 0.9284,
+        "defective": 0.0716
+      },
+      "inference_ms": null,
+      "correct": true
+    },
+    {
+      "input_image": "data/raw/defective/sample_000.png",
+      "expected": "defective",
+      "defect_detected": true,
+      "predicted_class": "defective",
+      "confidence": 0.7864,
+      "probabilities": {
+        "good": 0.2136,
+        "defective": 0.7864
+      },
+      "inference_ms": null,
+      "correct": true
+    },
+    {
+      "input_image": "data/raw/defective/sample_005.png",
+      "expected": "defective",
+      "defect_detected": true,
+      "predicted_class": "defective",
+      "confidence": 0.8417,
+      "probabilities": {
+        "good": 0.1583,
+        "defective": 0.8417
+      },
+      "inference_ms": null,
+      "correct": true
+    },
+    {
+      "input_image": "data/raw/defective/sample_010.png",
+      "expected": "defective",
+      "defect_detected": true,
+      "predicted_class": "defective",
+      "confidence": 0.9619,
+      "probabilities": {
+        "good": 0.0381,
+        "defective": 0.9619
+      },
+      "inference_ms": null,
+      "correct": true
+    }
+  ]
+}

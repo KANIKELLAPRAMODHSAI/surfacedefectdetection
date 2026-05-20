@@ -1,0 +1,26 @@
+========================================================================
+  SURFACE DEFECT DETECTION — DEMO REPORT
+  Generated: 2026-05-20 14:14:07 UTC
+========================================================================
+
+INPUT IMAGE                                EXPECTED     RESULT       CONF  OK?
+------------------------------------------------------------------------
+.../good/sample_000.png                    GOOD         PASS       93.2%  YES
+.../good/sample_005.png                    GOOD         PASS       92.8%  YES
+.../good/sample_010.png                    GOOD         PASS       92.8%  YES
+.../defective/sample_000.png               DEFECTIVE    REJECT     78.6%  YES
+.../defective/sample_005.png               DEFECTIVE    REJECT     84.2%  YES
+.../defective/sample_010.png               DEFECTIVE    REJECT     96.2%  YES
+------------------------------------------------------------------------
+  SUMMARY: 6/6 correct (100%)
+
+  HOW TO READ:
+    INPUT IMAGE  = photo from camera / dataset
+    EXPECTED     = ground truth label
+    RESULT       = PASS (good) or REJECT (defective) from our model
+    CONF         = model confidence
+    OK?          = YES if RESULT matches EXPECTED
+
+  API equivalent:
+    curl -X POST http://localhost:8000/v1/predict -F file=@<image>
+========================================================================

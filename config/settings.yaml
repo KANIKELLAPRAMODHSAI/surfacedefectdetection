@@ -1,0 +1,57 @@
+# Surface Defect Detection — central configuration
+
+project:
+  name: surface-defect-detection
+  seed: 42
+
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  image_size: 224
+  num_workers: 4
+  # Expected layout: data/raw/{defective,good}/*.png|jpg
+  class_names:
+    - good
+    - defective
+
+preprocessing:
+  # Adaptive threshold block size (odd); tuned for line-scan / area cameras
+  adaptive_block_size: 31
+  adaptive_c: 5
+  # Morphology kernel for micro-scratch / pit enhancement
+  morph_kernel: 3
+  morph_iterations: 2
+  # Geometric augmentation ranges (degrees, scale factor)
+  rotation_range: [-15, 15]
+  scale_range: [0.85, 1.15]
+  perspective_jitter: 0.02
+
+model:
+  architecture: micro_flaw_net  # micro_flaw_net | resnet18
+  num_classes: 2
+  dropout: 0.5
+  checkpoint_dir: models/checkpoints
+  default_checkpoint: models/checkpoints/best.pt
+
+training:
+  batch_size: 8
+  epochs: 50
+  learning_rate: 0.0002
+  weight_decay: 0.005
+  val_split: 0.25
+  use_focal_loss: false
+  focal_gamma: 2.0
+  early_stopping_patience: 15
+  force_cpu: true
+  # Target metric for 94% benchmark (validation accuracy)
+  target_accuracy: 0.94
+
+inference:
+  confidence_threshold: 0.5
+  device: auto  # auto | cpu | cuda
+  use_torchscript: false
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  max_upload_mb: 10

@@ -1,0 +1,22 @@
+# Core DL
+torch>=2.1.0
+torchvision>=0.16.0
+
+# Vision pipeline
+opencv-python-headless>=4.8.0
+numpy>=1.24.0
+Pillow>=10.0.0
+
+# API / deployment
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.6
+pydantic>=2.5.0
+
+# Config & utilities
+PyYAML>=6.0.1
+
+# Optional dev / demo GUI
+pytest>=7.4.0
+httpx>=0.26.0
+matplotlib>=3.7.0
